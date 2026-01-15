@@ -52,7 +52,7 @@ namespace tmx
     class TMXLITE_EXPORT_API Tileset final
     {
     public:
-        explicit Tileset(const std::string& workingDir = "");
+        explicit Tileset(const std::string &workingDir = "");
 
         /*!
         \brief Any tiles within a tile set which have special
@@ -75,22 +75,30 @@ namespace tmx
                 */
                 struct Frame final
                 {
+                    /*!
+                        \brief ID of the tile to be displayed during this frame
+                        \note For convenience, this is global tile ID - you do not need to add the firstGID of the tileset to it
+                    */
                     std::uint32_t tileID = 0;
+
+                    /*!
+                        \brief Duration of the animation frame, in milliseconds
+                    */
                     std::uint32_t duration = 0;
 
-                    bool operator == (const Frame& other) const
+                    bool operator==(const Frame &other) const
                     {
                         return (this == &other) ||
-                            (tileID == other.tileID && duration == other.duration);
+                               (tileID == other.tileID && duration == other.duration);
                     }
 
-                    bool operator != (const Frame& other) const
+                    bool operator!=(const Frame &other) const
                     {
                         return !(*this == other);
                     }
                 };
                 std::vector<Frame> frames;
-            }animation;
+            } animation;
             std::vector<Property> properties;
             ObjectGroup objectGroup;
             std::string imagePath;
@@ -101,7 +109,7 @@ namespace tmx
             Vector2u imagePosition;
             std::string className;
         };
-            
+
         /*!
         \brief Terrain information with which one
         or more tiles may be associated.
@@ -136,7 +144,7 @@ namespace tmx
         This does not support templates.
         Usually tilemaps are loaded automatically as part of a Map instead.
         */
-        bool loadWithoutMap(const std::string& path);
+        bool loadWithoutMap(const std::string &path);
 
         /**
         \brief Loads the tilemap from the given XML string.
@@ -144,14 +152,14 @@ namespace tmx
         This does not support templates.
         Usually tilemaps are loaded automatically as part of a Map instead.
         */
-        bool loadWithoutMapFromString(const std::string& xmlStr);
+        bool loadWithoutMapFromString(const std::string &xmlStr);
 
         /*!
         \brief Attempts to parse the given xml node as part of a map.
         If node parsing fails, an error is printed in the console
         and the Tileset remains in an uninitialised state.
         */
-        bool parse(pugi::xml_node, Map*);
+        bool parse(pugi::xml_node, Map *);
 
         /*!
         \brief Returns the first GID of this tile set.
@@ -175,18 +183,18 @@ namespace tmx
         /*!
         \brief Returns the name of this tile set.
         */
-        const std::string& getName() const { return m_name; }
+        const std::string &getName() const { return m_name; }
 
         /*!
         \brief Returns the class of the Tileset, as defined in the editor Tiled 1.9+
         */
-        const std::string& getClass() const { return m_class; }
+        const std::string &getClass() const { return m_class; }
 
         /*!
         \brief Returns the width and height of a tile in the
         tile set, in pixels.
         */
-        const Vector2u& getTileSize() const { return m_tileSize; }
+        const Vector2u &getTileSize() const { return m_tileSize; }
 
         /*!
         \brief Returns the spacing, in pixels, between each tile in the set
@@ -222,31 +230,31 @@ namespace tmx
         \brief Returns the tile offset in pixels.
         Tile will draw tiles offset from the top left using this value.
         */
-        const Vector2u& getTileOffset() const { return m_tileOffset; }
+        const Vector2u &getTileOffset() const { return m_tileOffset; }
 
         /*!
         \brief Returns a reference to the list of Property objects for this
         tile set
         */
-        const std::vector<Property>& getProperties() const { return m_properties; }
+        const std::vector<Property> &getProperties() const { return m_properties; }
 
         /*!
         \brief Returns the file path to the tile set image, relative to the
         working directory. Use this to load the texture required by whichever
         method you choose to render the map.
         */
-        const std::string& getImagePath() const { return m_imagePath; }
+        const std::string &getImagePath() const { return m_imagePath; }
 
         /*!
         \brief Returns the size of the tile set image in pixels.
          */
-        const Vector2u& getImageSize() const { return m_imageSize; }
+        const Vector2u &getImageSize() const { return m_imageSize; }
 
         /*!
         \brief Returns the colour used by the tile map image to represent transparency.
         By default this is a transparent colour (0, 0, 0, 0)
         */
-        const Colour& getTransparencyColour() const { return m_transparencyColour; }
+        const Colour &getTransparencyColour() const { return m_transparencyColour; }
 
         /*!
         \brief Returns true if the image used by this tileset specifically requests
@@ -258,18 +266,18 @@ namespace tmx
         \brief Returns a vector of Terrain types associated with one
         or more tiles within this tile set
         */
-        const std::vector<Terrain>& getTerrainTypes() const { return m_terrainTypes; }
+        const std::vector<Terrain> &getTerrainTypes() const { return m_terrainTypes; }
 
         /*!
         \brief Returns a reference to the vector of tile data used by
         tiles which make up this tile set.
         */
-        const std::vector<Tile>& getTiles() const { return m_tiles; }
+        const std::vector<Tile> &getTiles() const { return m_tiles; }
 
         /*!
          \brief Checks if a tiled ID is in the range of the first ID and the last ID
          \param id Tile ID
-         \return 
+         \return
          */
         bool hasTile(std::uint32_t id) const { return id >= m_firstGID && id <= getLastGID(); };
 
@@ -278,10 +286,9 @@ namespace tmx
          \param id Tile ID. The Tile ID will be corrected internally.
          \return In case of a success it returns the correct tile. In terms of failure it will return a nullptr.
          */
-        const Tile* getTile(std::uint32_t id) const;
+        const Tile *getTile(std::uint32_t id) const;
 
     private:
-
         std::string m_workingDir;
 
         std::uint32_t m_firstGID;
@@ -306,15 +313,15 @@ namespace tmx
         std::vector<std::uint32_t> m_tileIndex;
         std::vector<Tile> m_tiles;
 
-        //always returns false so we can return this
-        //on load failure
+        // always returns false so we can return this
+        // on load failure
         bool reset();
 
-        void parseOffsetNode(const pugi::xml_node&);
-        void parsePropertyNode(const pugi::xml_node&);
-        void parseTerrainNode(const pugi::xml_node&);
-        Tile& newTile(std::uint32_t ID);
-        void parseTileNode(const pugi::xml_node&, Map*);
+        void parseOffsetNode(const pugi::xml_node &);
+        void parsePropertyNode(const pugi::xml_node &);
+        void parseTerrainNode(const pugi::xml_node &);
+        Tile &newTile(std::uint32_t ID);
+        void parseTileNode(const pugi::xml_node &, Map *);
         void createMissingTile(std::uint32_t ID);
     };
 }
